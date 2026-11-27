@@ -1,0 +1,57 @@
+.appointment-page{background:var(--paper);color:var(--ink)}
+.appointment-back{display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:1.15rem}
+.appointment-main{min-height:calc(100vh - 6rem)}
+.appointment-hero{padding:8.5rem 0 4rem;background:linear-gradient(135deg,var(--ink) 0%,var(--navy) 62%,#142c62 100%);color:#fff;overflow:hidden;position:relative}
+.appointment-hero:after{content:"";position:absolute;width:30rem;height:30rem;border-radius:50%;right:-10rem;top:-13rem;background:radial-gradient(circle,var(--teal),transparent 68%);opacity:.32}
+.appointment-hero-inner{display:flex;justify-content:space-between;align-items:center;gap:2rem;position:relative;z-index:1}
+.appointment-hero .h1{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.05;letter-spacing:-.055em;font-weight:800}
+.appointment-hero .h1{max-width:36rem;color:#fff;margin:.75rem 0 1rem}.appointment-hero .lead{max-width:42rem;color:#d8e5ff}.appointment-hero em{color:var(--teal)}
+.appointment-hero-icon{width:7rem;height:7rem;border:1px solid rgba(255,255,255,.25);border-radius:2rem;display:grid;place-items:center;font-size:3.2rem;color:var(--teal);background:rgba(255,255,255,.08);transform:rotate(8deg)}
+.appointment-section{padding:4.5rem 0 6rem}.appointment-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(18rem,.65fr);gap:2rem;align-items:start}.appointment-card{gap:1rem}.appointment-card h2{margin:0;color:var(--heading)}
+.appointment-card .field-row{gap:1rem}
+
+/* Keep every appointment control consistent with the soft, rounded form UI. */
+.appointment-card input:not([type="checkbox"]),
+.appointment-card select,
+.appointment-card textarea{
+  box-sizing:border-box;
+  width:100%;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--paper);
+  color:var(--heading);
+  font:inherit;
+  line-height:1.35;
+  transition:border-color .2s,background-color .2s,box-shadow .2s;
+}
+.appointment-card input:not([type="checkbox"]),
+.appointment-card select{min-height:3.25rem;padding:.85rem 1rem}
+.appointment-card textarea{min-height:7.5rem;padding:.85rem 1rem;resize:vertical}
+.appointment-card select{
+  appearance:none;
+  padding-right:2.8rem;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 1.35rem) 50%,calc(100% - 1rem) 50%;
+  background-size:.42rem .42rem,.42rem .42rem;
+  background-repeat:no-repeat;
+}
+.appointment-card input[type="date"]{color-scheme:light}
+.appointment-card input::placeholder,
+.appointment-card textarea::placeholder{color:#7a82a3;opacity:1}
+.appointment-card input:not([type="checkbox"]):hover,
+.appointment-card select:hover,
+.appointment-card textarea:hover{border-color:#b9c0e0}
+.appointment-card input:not([type="checkbox"]):focus,
+.appointment-card select:focus,
+.appointment-card textarea:focus{
+  outline:none;
+  border-color:var(--navy);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(36,56,143,.12)
+}
+.appointment-card select:disabled{opacity:.65;cursor:not-allowed;background-color:#edf1f9}
+.appointment-card .btn{margin-top:.4rem}
+.appointment-aside{padding:2rem;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#fff,var(--paper));box-shadow:var(--shadow);position:sticky;top:7rem}.appointment-aside-icon{width:3.4rem;height:3.4rem;border-radius:1rem;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-ink);font-size:1.6rem;margin-bottom:1rem}.appointment-aside h2{color:var(--heading);font-size:1.35rem}.appointment-aside ol{display:grid;gap:1rem;padding-left:1.25rem}.appointment-aside li::marker{color:var(--pink);font-weight:800}.appointment-aside p{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}.appointment-aside p i{color:var(--pink);margin-right:.4rem}
+.appointment-footer{padding-top:1rem}.appointment-footer .footer-bottom{border-top:0}
+.appointment-card .form-note.is-error{color:#b0123f}
+@media(max-width:800px){.appointment-hero{padding-top:7rem}.appointment-hero-inner{align-items:flex-start}.appointment-hero-icon{display:none}.appointment-grid{grid-template-columns:1fr}.appointment-aside{position:static}.appointment-card .field-row{grid-template-columns:1fr}}

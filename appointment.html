@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Appointment | Sileo Care</title>
+  <meta name="description" content="Book an outpatient appointment with a Sileo Care hospital doctor.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="assets/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/appointment.css" rel="stylesheet">
+</head>
+<body class="appointment-page">
+  <header class="site-header" id="siteHeader">
+    <div class="header-pill">
+      <a class="brand" href="index.html" aria-label="Sileo Care home"><img src="assets/img/sileocare-logo.png" alt="Sileo Care" width="607" height="95"></a>
+      <nav class="nav nav-appointment" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#aboutus">About Us</a></li>
+          <li><a class="nav-link" href="index.html#modules">Modules</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions"><a class="nav-login" href="http://sileocare.thesileo.com/" target="_blank" rel="noopener"><i class="bi bi-person-circle" aria-hidden="true"></i>Login</a></div>
+      </nav>
+      <a class="menu-toggle appointment-back" href="index.html" aria-label="Back to Sileo Care"><i class="bi bi-arrow-left"></i></a>
+    </div>
+  </header>
+
+  <main class="appointment-main">
+    <section class="appointment-hero">
+      <div class="container appointment-hero-inner">
+        <div>
+          <span class="badge reveal">Patient care</span>
+          <h1 class="h1">Book your <em>appointment</em></h1>
+          <p class="lead">Choose a department and doctor, then share your details. The hospital team will confirm your visit.</p>
+        </div>
+        <div class="appointment-hero-icon" aria-hidden="true"><i class="bi bi-calendar2-heart"></i></div>
+      </div>
+    </section>
+
+    <section class="section appointment-section" aria-labelledby="appointmentTitle">
+      <div class="container appointment-grid">
+        <form id="appointmentForm" class="form-card appointment-card" novalidate>
+          <h2 id="appointmentTitle">Appointment details</h2>
+          <p class="form-sub">All fields marked with * are required.</p>
+          <div class="field-row">
+            <div class="field"><label for="ap-name">Patient name *</label><input id="ap-name" name="name" required maxlength="200" pattern="[A-Za-z][A-Za-z .'-]*" autocomplete="name"><span class="field-error" id="ap-name-err" role="alert"></span></div>
+            <div class="field"><label for="ap-phone">Mobile number *</label><input id="ap-phone" name="phone" type="tel" required inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel"><span class="field-error" id="ap-phone-err" role="alert"></span></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="ap-email">Email address</label><input id="ap-email" name="email" type="email" maxlength="200" autocomplete="email"><span class="field-error" id="ap-email-err" role="alert"></span></div>
+            <div class="field"><label for="ap-gender">Gender *</label><select id="ap-gender" name="gender" required><option value="">Select gender</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select><span class="field-error" id="ap-gender-err" role="alert"></span></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="ap-age">Age *</label><input id="ap-age" name="age_year" type="number" min="0" max="120" required inputmode="numeric"><span class="field-error" id="ap-age-err" role="alert"></span></div>
+            <div class="field"><label for="ap-date">Preferred date *</label><input id="ap-date" name="appointment_date" type="date" required><span class="field-error" id="ap-date-err" role="alert"></span></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="ap-department">Department *</label><select id="ap-department" name="department_id" required><option value="">Loading departments…</option></select><span class="field-error" id="ap-department-err" role="alert"></span></div>
+            <div class="field"><label for="ap-doctor">Doctor *</label><select id="ap-doctor" name="doctor_id" required disabled><option value="">Select department first</option></select><span class="field-error" id="ap-doctor-err" role="alert"></span></div>
+          </div>
+          <div class="field"><label for="ap-message">Message <span class="opt">(optional)</span></label><textarea id="ap-message" name="message" rows="4" maxlength="1000" placeholder="Tell the hospital anything useful about your visit"></textarea></div>
+          <button class="btn btn-primary btn-block" type="submit" id="ap-submit">Request appointment <span class="btn-arrow"><i class="bi bi-arrow-right" aria-hidden="true"></i></span></button>
+          <p class="form-note" id="ap-note" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="appointment-aside">
+          <div class="appointment-aside-icon"><i class="bi bi-shield-check"></i></div>
+          <h2>What happens next?</h2>
+          <ol><li>We save your request against the selected hospital.</li><li>The front desk sees the appointment in HIMS.</li><li>The hospital team confirms the date and time with you.</li></ol>
+          <p><i class="bi bi-telephone"></i> Please keep your mobile available for confirmation.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer appointment-footer"><div class="container footer-bottom"><p>Copyright &copy; <span id="footerYear">2026</span> Sileo Technologies Pvt. Ltd. All Rights Reserved.</p><p class="partner"><a href="index.html">Back to Sileo Care</a></p></div></footer>
+  <script src="assets/js/appointment.js" defer></script>
+</body>
+</html>
